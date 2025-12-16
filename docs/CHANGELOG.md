@@ -5,13 +5,48 @@ All notable changes to the Model Context Protocol (MCP) Server and Client projec
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.0.0] - 2025-12-16
+
+### 🔄 **Major MCP Protocol Redesign**
+
+#### **Proper MCP Implementation**
+- **LLM-Driven Tool Selection**: Complete rewrite of client to implement proper MCP protocol
+  - LLM receives tool schemas and makes structured decisions about which tools to use
+  - Two-phase processing: tool selection → tool execution → response integration
+  - JSON-structured tool requests from LLM: `{"action": "use_tools", "tools": [...]}`
+  - Eliminates direct routing that bypassed LLM reasoning
+
+#### **Enhanced Workflow Visualization**
+- **Chronological Component Tracking**: Real-time MCP workflow display shows proper sequence
+  - UI → Client → Ollama (tool selection) → Server → Client → Ollama (integration) → UI
+  - Timestamp-based sorting ensures accurate chronological order
+  - Detailed request/response payloads for educational demonstration
+  - Combined Ollama and tool interactions in unified timeline
+
+#### **Architecture Improvements**
+- **Removed Direct Routing**: All queries now go through proper MCP protocol flow
+- **Structured Tool Schemas**: LLM receives complete tool definitions with parameters
+- **Enhanced Debug Endpoints**: Comprehensive interaction tracking for demo purposes
+- **Improved Error Handling**: Better fallbacks when LLM returns invalid JSON
+
+### 📚 **Documentation Updates**
+
+#### **Updated Development Guides**
+- **macOS Guide Enhanced**: Added Redis installation via Homebrew
+- **Windows Guide Removed**: Focused development on macOS/Linux platforms
+- **README Restructured**: Updated to reflect proper MCP protocol implementation
+- **Architecture Documentation**: Updated to match new LLM-driven flow
+
+#### **Configuration Updates**
+- **Redis Integration**: Added Redis setup instructions for enhanced caching
+- **Ollama Model Requirements**: Specified qwen2.5:7b-instruct as required model
+- **Environment Templates**: Updated .env examples for current architecture
+
 ## [Unreleased]
 
 ### Planned
 - Enhanced ping parsing with robust latency extraction across all platforms
 - Advanced Redis caching with intelligent session-based context management
-- Full LLM integration with multi-step tool-use reasoning loops
-- Redis connection resilience improvements with connection pooling
 - Tool chaining capabilities for complex multi-tool operations
 - Multi-model support with dynamic model selection
 - Docker containerization for easy deployment

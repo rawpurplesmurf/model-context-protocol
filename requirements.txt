@@ -4,4 +4,3 @@ pydantic
 redis[asyncio]
 ntplib
 python-dotenv
-requestshttpx

@@ -32,21 +32,42 @@ MCP defines a communication protocol between:
 
 ## How MCP Works
 
-### 1. **Tool Discovery**
+This project demonstrates the **proper MCP protocol flow** where the LLM has full agency over tool usage:
+
+### 1. **Tool Schema Distribution**
 ```
-AI Agent → GET /v1/tools/list → Tool Server
-Tool Server → Returns available tools with schemas
+UI → "What time is it?" → MCP Client
+MCP Client → Sends tool schemas + user query → LLM
 ```
 
-### 2. **Tool Execution**
+### 2. **LLM Decision Making**
 ```
-AI Agent → POST /v1/tools/call → Tool Server
-         → {tool_name, arguments, session_id}
-Tool Server → Executes tool logic
-Tool Server → Returns {status, result_data}
+LLM receives:
+{
+  "available_tools": [
+    {"name": "get_network_time", "description": "Get current time from NTP servers", ...},
+    {"name": "ping_host", "description": "Test network connectivity", ...}
+  ],
+  "user_request": "What time is it?"
+}
+
+LLM responds:
+{"action": "use_tools", "tools": [{"name": "get_network_time", "parameters": {}}]}
 ```
 
-### 3. **AI Integration Loop**
+### 3. **Tool Execution Based on LLM Decision**
+```
+MCP Client → POST /v1/tools/call → MCP Server
+          → {tool_name: "get_network_time", arguments: {}, session_id}
+MCP Server → Executes NTP time lookup
+MCP Server → Returns {status: "success", result_data: {...}}
+```
+
+### 4. **LLM Response Integration**
+```
+MCP Client → Sends tool results to LLM for integration
+LLM → Generates natural language response using tool data
+MCP Client → Returns final response to UI
 ```
 User Query → AI Model Analysis
 AI Model → Determines if tools are needed

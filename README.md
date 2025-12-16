@@ -1,6 +1,6 @@
-# Model Context Protocol (MCP) Server
+# Model Context Protocol (MCP) Network Tools Demo
 
-A Python FastAPI server implementing a Model Context Protocol (MCP) server focused on network utilities.
+A comprehensive demonstration of the Model Context Protocol featuring proper LLM-driven tool selection, network utilities, and real-time workflow visualization. This project showcases how MCP enables intelligent AI agents to reason about and execute tools through structured protocols.
 
 ## Table of Contents
 
@@ -26,17 +26,19 @@ A Python FastAPI server implementing a Model Context Protocol (MCP) server focus
 - **Environment Configuration**: Fully configurable via environment variables
 
 ### 🤖 **MCP Client** (Port 8001)
-- **Ollama Integration**: Local LLM integration with Qwen2.5:7b-instruct
-- **Intelligent Tool Routing**: Automatic detection of time and network queries
-- **Direct Tool Access**: Manual tool testing endpoints
-- **Session Management**: Context-aware conversations
+- **Proper MCP Protocol**: LLM receives tool schemas and makes structured tool selection decisions
+- **Ollama Integration**: Local LLM integration with Qwen2.5:7b-instruct model
+- **Two-Phase Processing**: Initial tool selection, then response integration with tool results
+- **Structured Tool Requests**: LLM responds with JSON specifying exact tools and parameters
+- **Session Management**: Context-aware conversations with debug endpoints
 
 ### 🌐 **Web UI** (Port 5173)
-- **Modern Chat Interface**: Sleek, responsive dark-themed chat UI built with React + Vite
-- **Real-time Interaction**: Send messages and receive responses from the MCP client instantly
+- **Modern Chat Interface**: Sleek, responsive chat UI built with React + Vite
+- **MCP Workflow Visualization**: Real-time display of complete MCP protocol flow
+- **Chronological Component Tracking**: Shows UI → Client → Ollama → Server interactions
+- **Detailed Data Exchange**: Full request/response payloads and timing information
+- **Educational Demo Mode**: Perfect for understanding how MCP protocol works
 - **Tool Visibility**: Visual badges showing which MCP tools were used in each response
-- **Auto-scroll**: Automatically scrolls to the latest messages for seamless conversation flow
-- **Session Persistence**: Maintains conversation context throughout your session
 - **Mobile Responsive**: Works beautifully on desktop, tablet, and mobile devices
 
 > 📖 **New to Model Context Protocol?** See [docs/MCP_EXPLAINED.md](./docs/MCP_EXPLAINED.md) for a comprehensive guide to understanding MCP concepts and how they apply to this project.
@@ -49,7 +51,7 @@ A Python FastAPI server implementing a Model Context Protocol (MCP) server focus
 >
 > 🐧 **Linux Developer?** See [docs/LINUX_DEV.md](./docs/LINUX_DEV.md) for Linux/Ubuntu environment setup.
 >
-> 🪟 **Windows Developer?** See [docs/WINDOWS_DEV.md](./docs/WINDOWS_DEV.md) for Windows 10/11 environment setup.
+
 
 ## Quick Start
 

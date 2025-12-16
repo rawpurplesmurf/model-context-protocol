@@ -2,7 +2,14 @@
 
 ## Overview
 
-This guide provides macOS-specific information for developing and deploying the MCP (Model Context Protocol) ecosystem. The project was developed and optimized for macOS environments.
+This guide provides macOS-specific information for developing and deploying the MCP (Model Context Protocol) network tools demo. This project demonstrates proper MCP implementation where the LLM drives tool selection and execution through structured protocols.
+
+**Key Components:**
+- **MCP Server** (port 8000): Network tools (NTP time, ping) with optional Redis caching
+- **MCP Client** (port 8001): Ollama LLM integration with proper MCP protocol flow
+- **Web UI** (port 5173): React interface with real-time MCP workflow visualization
+
+The project was developed and optimized for macOS environments with Apple Silicon.
 
 ## System Requirements
 
@@ -12,10 +19,17 @@ This guide provides macOS-specific information for developing and deploying the 
 - **Tested On**: macOS 15.0+ (Sequoia)
 
 ### **Hardware Requirements**
-- **CPU**: Apple Silicon (M1/M2/M3) or Intel x64
-- **RAM**: 8GB minimum, 16GB+ recommended for Ollama models
-- **Storage**: 10GB+ free space for models and dependencies
-- **Network**: Stable internet connection for NTP and external tool testing
+- **CPU**: Apple Silicon (M1/M2/M3/M4) or Intel x64
+- **RAM**: 8GB minimum, 16GB+ recommended for Ollama qwen2.5:7b model
+- **Storage**: 15GB+ free space for Ollama models and dependencies
+- **Network**: Stable internet connection for NTP servers and external connectivity testing
+
+### **Software Dependencies**
+- **Homebrew**: Package manager for macOS dependencies
+- **Node.js**: v18+ for React UI development
+- **Python**: 3.11+ for MCP server and client
+- **Ollama**: For local LLM inference
+- **Redis**: Optional for enhanced caching and session management
 
 ## macOS-Specific Setup
 
@@ -31,10 +45,29 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 ```
 
+#### **Redis Installation (Optional but Recommended)**
+```bash
+# Install Redis for enhanced caching and session management
+brew install redis
+
+# Start Redis service
+brew services start redis
+
+# Verify Redis is running
+redis-cli ping
+# Should return: PONG
+```
+
 #### **Ollama Installation**
 ```bash
 # Install via Homebrew (recommended for Apple Silicon)
 brew install ollama
+
+# Start Ollama service
+ollama serve
+
+# Pull the required model for MCP demo
+ollama pull qwen2.5:7b-instruct
 
 # Or download from ollama.ai for GUI installation
 # Optimized for Apple Silicon performance

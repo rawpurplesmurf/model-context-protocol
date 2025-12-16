@@ -73,12 +73,12 @@ echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-## Redis Setup
+## Redis Setup (Optional but Recommended)
 
 ### 1. Install Redis Server
 
 ```bash
-# Install Redis
+# Install Redis for enhanced caching and session management
 sudo apt install redis-server -y
 
 # Start Redis service
